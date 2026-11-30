@@ -1,10 +1,23 @@
 # ScoreStream
 
+[![Tests](https://github.com/dmoussa3/scorestream/actions/workflows/test.yml/badge.svg)](https://github.com/dmoussa3/scorestream/actions/workflows/test.yml)
+
 A real-time sports data pipeline and analytics platform built with Kafka, PySpark Structured Streaming, PostgreSQL, and FastAPI — containerized end-to-end with Docker Compose for local development and deployed to AWS using CDK. An analytics layer powered by Snowflake and dbt sits on top of the operational pipeline, exposing mart tables through dedicated API endpoints.
 
 ScoreStream ingests live match data from **5 major European leagues and the MLS (Major League Soccer)** via the ESPN public API, streams events through Kafka, processes them with PySpark in real time, and serves the results via a REST API with Redis caching and WebSocket push. A parallel batch layer handles scheduled standings refreshes, season stats aggregation, and daily Parquet archiving to S3 — which feeds a nightly Snowflake load and dbt model refresh. A natural language chat interface powered by Claude — with streamed, real-time responses over WebSocket — allows users to query live pipeline data in plain English and receive both text answers and dynamically generated charts.
 
 ---
+
+## Tech Stack
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![Apache Kafka](https://img.shields.io/badge/Apache_Kafka-231F20?style=flat&logo=apache-kafka&logoColor=white)
+![Apache Spark](https://img.shields.io/badge/Apache_Spark-E25A1C?style=flat&logo=apache-spark&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=flat&logo=postgresql&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat&logo=amazon-aws&logoColor=white)
+![Snowflake](https://img.shields.io/badge/Snowflake-29B5E8?style=flat&logo=snowflake&logoColor=white)
+![dbt](https://img.shields.io/badge/dbt-FF694B?style=flat&logo=dbt&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
 
 ## Architecture
 
@@ -550,4 +563,4 @@ The nightly archive task automatically triggers a Snowflake load after writing P
 - Extend `/analytics/*` endpoints with per-team and per-player drill-down views
 - Add incremental dbt models to replace nightly full-refresh once data volume grows
 - Production hardening: Multi-AZ RDS, MSK replication factor 3, WAF on ALB
-- CI/CD pipeline: GitHub Actions building and pushing images on merge, CDK deploy on tag
+- CI/CD: Automate container builds and CDK deploys on merge via GitHub Actions
