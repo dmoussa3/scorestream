@@ -9,3 +9,4 @@ websockets
 anthropic
 boto3>=1.26.0
 snowflake-connector-python
+httpx==0.27.2

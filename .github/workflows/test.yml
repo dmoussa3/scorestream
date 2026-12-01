@@ -21,6 +21,11 @@ jobs:
               run: |
                   pip install pytest
                   pip install -r producer/requirements.txt
+                  pip install -r api/requirements.txt
 
             - name: Run tests
+              env:
+                  REDIS_HOST: localhost
+                  DB_HOST: localhost
+                  ANTHROPIC_KEY: test
               run: pytest tests/ -v
